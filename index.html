@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagnusCode · Magnus</title>
+<meta name="claude:search" content="Landing de ventas de MagnusCode, una agencia de Cali que hace webs, bots de WhatsApp, catálogos, agendas de citas y apps a medida para comerciantes. Muestra un caso con resultados, los problemas típicos de un negocio con su solución, un diagnóstico de tres preguntas que arma un mensaje de WhatsApp, proyectos reales, la historia del creador y los personajes 3D de sus videos. Estética de escritorio retro de los 90 con ventanas neobrutalistas.">
+<meta name="description" content="MagnusCode, desde Cali: webs, bots de WhatsApp, catálogos, agendas y apps a medida para que tu negocio venda más y trabaje menos. Demo gratis con tus datos.">
+<meta name="theme-color" content="#101018">
+<link rel="icon" href="img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<style>
+/* VOICE  embudo de ventas para comerciantes de Cali, cercano y con humor; la marca Magnus da la confianza
+   IDEA   MagnusOS, el escritorio retro de los videos: cada sección es una ventana con barra de título y sombra dura
+   PICTURE el cuarto de Magnus en 3D vivo (Three.js); después, los personajes girables
+   COLOUR crema #FFF1D6, tinta #101018, naranja MagnusCode #F47621 para la acción, oro #F2C230, verde selva del Pacífico #0E3B2B; sin azules ni morados en la interfaz
+   TYPE   Archivo Black titulares + Space Grotesk texto + Silkscreen en ventanas + Anton en los carteles estilo La Linterna
+   LAYOUT dolor y prueba arriba, oferta, sin riesgo, diagnóstico; luego quién está detrás y el universo Magnus */
+@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Silkscreen;src:url(fonts/silkscreen-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--t:#101018;--crema:#FFF1D6;--oro:#F2C230;--rojo:#B3202A;--rosa:#FF6FA8;--selva:#0E3B2B;--hoja:#1E7A4F;--mc:#F47621;--verde:#25D366;
+ --bg:light-dark(#FFF1D6,#15111C);--ink:light-dark(#101018,#FFF1D6);--panel:light-dark(#FFFFFF,#231C30);--panel2:light-dark(#FFF8EA,#1C1726);--sombra:light-dark(#101018,#000);--borde:light-dark(#101018,#08070C);--suave:light-dark(#4A4458,#C9BFDB);
+ --px:"Silkscreen",ui-monospace,monospace;--tit:"Archivo Black","Arial Black",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1.2px,transparent 1.4px);background-size:24px 24px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(36px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:var(--suave)}
+.cab{display:grid;gap:14px;margin-bottom:clamp(22px,3vw,36px)}
+.cab .lead{margin:0}
+/* ventanas */
+.win{background:var(--panel);border:4px solid var(--borde);box-shadow:8px 8px 0 var(--sombra);position:relative}
+.bar{display:flex;align-items:center;gap:10px;height:38px;padding:0 6px 0 12px;background:var(--t);color:var(--crema);border-bottom:4px solid var(--borde);font:14px var(--px);white-space:nowrap;overflow:hidden}
+.bar b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.bar .ctl{margin-left:auto;display:flex;gap:5px}
+.bar .ctl i{width:22px;height:22px;background:#D9D2C2;border:3px solid var(--t);box-shadow:inset -2px -2px 0 #8E8676,inset 2px 2px 0 #fff}
+.bar.ve{background:var(--hoja)}.bar.ro{background:var(--rojo)}.bar.na{background:var(--mc);color:var(--t)}.bar.or{background:var(--oro);color:var(--t)}.bar.ti{background:var(--t)}
+.cont{padding:clamp(16px,2.4vw,28px)}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:4px solid var(--borde);box-shadow:5px 5px 0 var(--sombra);font:17px var(--tit);text-decoration:none;color:var(--t);background:var(--oro);cursor:pointer;transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--sombra)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--sombra)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--rosa);outline-offset:3px}
+.btn.wa{background:var(--verde)}
+.btn.cr{background:var(--crema)}
+.btn.sm{min-height:44px;font-size:15px;padding:0 16px;box-shadow:4px 4px 0 var(--sombra)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none;filter:grayscale(1)}
+.btn svg{width:22px;height:22px;flex:none}
+.ej{display:inline-block;font:12px var(--px);background:var(--rosa);color:var(--t);border:2px solid var(--t);padding:1px 6px;vertical-align:middle;transform:rotate(-2deg);white-space:nowrap}
+.sup{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--rosa) 55%,transparent) 58%);border-bottom:2px dashed var(--rosa)}
+/* barra de tareas */
+.tareas{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);background:#C9C2B0;border-bottom:4px solid var(--t);color:var(--t);box-shadow:0 4px 0 rgba(16,16,24,.25)}
+.inicio{display:flex;align-items:center;gap:9px;background:var(--t);color:#fff;text-decoration:none;padding:5px 12px 5px 7px;border:3px solid var(--t);box-shadow:inset -3px -3px 0 #000,3px 3px 0 #5d574b;font:700 15px Montserrat,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.inicio svg{width:30px;height:24px}
+.inicio span b{font-weight:700}.inicio span{font-weight:400}
+.tareas nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tareas nav a{font:13px var(--px);text-decoration:none;padding:7px 10px;border:3px solid transparent;white-space:nowrap}
+.tareas nav a:hover{border-color:var(--t);background:#E7E1D1}
+.tray{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ico{width:44px;height:44px;display:grid;place-items:center;background:#E7E1D1;border:3px solid var(--t);box-shadow:inset -2px -2px 0 #8E8676,inset 2px 2px 0 #fff;cursor:pointer;padding:0;color:var(--t)}
+.ico svg{width:24px;height:24px}
+.ico[aria-pressed=true]{background:var(--oro)}
+.reloj{font:13px var(--px);padding:0 10px;height:44px;display:grid;place-items:center;border:3px solid var(--t);background:#B5AE9C;box-shadow:inset 2px 2px 0 #8E8676;white-space:nowrap}
+.tareas .btn{min-height:44px;font-size:14px;padding:0 14px;box-shadow:3px 3px 0 var(--t)}
+@media(max-width:1020px){.tareas nav{display:none}}
+@media(max-width:560px){.reloj,.tareas .btn span{display:none}.tareas .btn{padding:0 10px}.inicio{font-size:13px}}
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:0;max-width:1320px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,16px) clamp(40px,5vw,70px)}
+.esc{grid-column:5/13;grid-row:1/3;height:min(74svh,700px);min-height:460px;display:flex;flex-direction:column}
+.esc .lienzo{position:relative;flex:1;overflow:hidden;background:#1A1612 url(img/hero.jpg) center/cover}
+.esc canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s;touch-action:pan-y}
+.esc canvas.ok{opacity:1}
+.esc .pista{position:absolute;right:12px;bottom:12px;font:12px var(--px);background:var(--t);color:var(--crema);padding:6px 9px;border:2px solid var(--crema);pointer-events:none}
+.esc .planos{position:absolute;right:12px;top:12px;justify-content:flex-end;max-width:70%;display:flex;gap:6px;flex-wrap:wrap}
+.esc .planos button{font:12px var(--px);background:var(--crema);border:3px solid var(--t);padding:6px 9px;min-height:36px;cursor:pointer;box-shadow:3px 3px 0 var(--t);color:var(--t)}
+.esc .planos button[aria-pressed=true]{background:var(--oro)}
+.grano{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-size:160px}
+.htxt{grid-column:1/7;grid-row:2/3;align-self:end;margin-bottom:-28px;z-index:2;margin-right:-10px}
+.htxt h1{font-size:clamp(32px,3.5vw,50px)}
+.htxt h1 em{font-style:normal;display:block;color:var(--mc);-webkit-text-stroke:0}
+.htxt p{margin:16px 0 22px;font-size:17px;color:var(--suave)}
+.acc{display:flex;flex-wrap:wrap;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font:12px var(--px);border:2px solid var(--borde);padding:4px 8px;background:var(--panel2)}
+.stk{position:absolute;z-index:3;font:15px var(--tit);background:var(--oro);color:var(--t);border:3px solid var(--t);padding:6px 12px;box-shadow:4px 4px 0 var(--t);transform:rotate(6deg);right:-14px;top:-18px}
+@media(max-width:900px){.hero{display:flex;flex-direction:column;gap:22px}.htxt{margin:0;order:-1}.esc{height:62svh;min-height:380px}.stk{right:6px}}
+/* enlaces rápidos */
+.rapidos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rap{display:flex;align-items:center;gap:14px;padding:14px;text-decoration:none;background:var(--panel);border:4px solid var(--borde);box-shadow:6px 6px 0 var(--sombra);transition:transform .08s}
+.rap:hover{transform:translate(-2px,-2px) rotate(-.6deg)}
+.rap .ic{width:56px;height:56px;flex:none;border:3px solid var(--t);display:grid;place-items:center;color:#fff}
+.rap .ic svg{width:30px;height:30px}
+.rap b{display:block;font:18px var(--tit)}
+.rap small{font-size:14px;color:var(--suave)}
+@media(max-width:900px){.rapidos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.rapidos{grid-template-columns:minmax(0,1fr)}}
+/* elenco */
+.selva{background:var(--selva);color:var(--crema);border-block:4px solid var(--t)}
+.selva .lead{color:#CFE6D8}
+.selva h3{color:var(--crema)}
+.elenco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pj{color:var(--ink)}
+.pj .vis{position:relative;aspect-ratio:7/8;cursor:grab;touch-action:pan-y;background:radial-gradient(circle at 50% 62%,#ffffff22 0 30%,transparent 31%),repeating-linear-gradient(0deg,#0000 0 22px,#ffffff10 22px 24px),var(--c1);border-bottom:4px solid var(--borde);overflow:hidden}
+.pj .vis canvas{width:100%;height:100%;display:block}
+.pj .vis .fb{position:absolute;inset:0;display:grid;place-items:center;font:14px var(--px);color:#fff}
+.pj .vis .glob{position:absolute;left:12px;top:12px;right:12px;font:13px var(--px);background:#fff;color:var(--t);border:3px solid var(--t);padding:7px 10px;box-shadow:3px 3px 0 var(--t);transition:transform .15s}
+.pj .vis .tag{position:absolute;right:10px;bottom:10px;font:12px var(--px);background:var(--t);color:#fff;padding:5px 8px}
+.pj h3{font-size:28px;margin-bottom:6px}
+.pj .rol{font:13px var(--px);color:var(--suave);margin-bottom:10px;display:block}
+.pj .ctls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pj .ctls button{font:13px var(--px);min-height:44px;padding:0 12px;border:3px solid var(--borde);background:var(--panel2);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--sombra)}
+@media(max-width:900px){.elenco{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
+/* series */
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.serie img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:4px solid var(--borde);image-rendering:auto}
+.serie .cont{padding:16px}
+.serie h3{font-size:21px;margin-bottom:8px}
+.serie p{font-size:15px;color:var(--suave)}
+.serie .ep{font:12px var(--px);display:inline-block;background:var(--panel2);border:2px solid var(--borde);padding:4px 7px}
+@media(max-width:1020px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.series{grid-template-columns:minmax(0,1fr)}}
+/* servicios */
+.oro{background:var(--oro);color:var(--t);border-block:4px solid var(--t)}
+.oro .lead{color:#3A2E10}
+.oro .win{background:#FFFDF6;color:var(--t);border-color:var(--t);box-shadow:8px 8px 0 var(--t)}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sv{display:flex;flex-direction:column}
+.sv .cont{display:flex;flex-direction:column;gap:10px;flex:1}
+.sv .dib{height:110px;border-bottom:4px solid var(--t);display:grid;place-items:center;background:var(--c1)}
+.sv .dib svg{height:84px;width:auto}
+.sv h3{font-size:22px}
+.sv .met{font-size:14px;background:#FFF1D6;border-left:4px solid var(--mc);padding:6px 10px;margin:0}
+.sv ul{margin:0;padding-left:18px;font-size:15px}
+.sv .pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px}
+.precio{font:18px var(--tit);white-space:nowrap}
+.precio small{display:block;font:12px var(--px)}
+.nota{font-size:14px;margin-top:22px}
+@media(max-width:1020px){.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.serv{grid-template-columns:minmax(0,1fr)}}
+/* proceso */
+.ruta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative;padding-top:56px}
+.ruta::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,transparent 18px 30px)}
+.carta{position:absolute;top:2px;left:4%;width:58px;height:40px;animation:viaje 9s linear infinite}
+@keyframes viaje{0%{left:2%}45%{left:calc(96% - 58px)}50%{left:calc(96% - 58px);transform:scaleX(-1)}95%{left:2%;transform:scaleX(-1)}100%{left:2%}}
+.paso .num{font:40px var(--tit);color:var(--mc);-webkit-text-stroke:2px var(--borde);display:block;line-height:1}
+.paso h3{font-size:20px;margin:6px 0 8px}
+.paso p{font-size:15px;color:var(--suave);margin:0}
+@media(max-width:900px){.ruta{grid-template-columns:minmax(0,1fr);padding:0 0 0 54px}.ruta::before{left:18px;right:auto;top:0;bottom:0;width:8px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 18px,transparent 18px 30px)}.carta{display:none}}
+@media(prefers-reduced-motion:reduce){.carta{animation:none}*{scroll-behavior:auto!important}}
+/* diagnóstico */
+.diag{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;align-items:start}
+.preg{border:0;margin:0 0 20px;padding:0}
+.preg legend{font:20px var(--tit);margin-bottom:10px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;width:1px;height:1px}
+.ops span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:3px solid var(--borde);background:var(--panel2);font-size:15px;box-shadow:3px 3px 0 var(--sombra);transition:transform .06s}
+.ops input:checked+span{background:var(--mc);color:var(--t);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sombra);font-weight:700}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.campos label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.campos input{font:16px "Space Grotesk",sans-serif;min-height:46px;padding:0 12px;border:3px solid var(--borde);background:var(--panel2);color:var(--ink);width:100%}
+.res{position:sticky;top:88px}
+.res .reco{font:22px var(--tit);margin:4px 0 6px}
+.msg{font-size:15px;background:#DCF8C6;color:#101018;border:3px solid var(--t);padding:12px 14px;margin:12px 0;position:relative;white-space:pre-wrap;border-radius:0 12px 12px 12px}
+.aut{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0 16px;cursor:pointer}
+.aut input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--mc)}
+.res .acc{gap:10px}
+@media(max-width:900px){.diag{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:460px){.campos{grid-template-columns:minmax(0,1fr)}}
+/* proyectos */
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.caso .cont{display:grid;gap:8px}
+.caso .antes{font-size:15px;color:var(--suave);margin:0}
+.caso .desp{font-size:15px;margin:0;font-weight:700}
+.caso .demo{position:absolute;right:-10px;top:-14px;transform:rotate(5deg);font:13px var(--px);background:var(--rosa);border:3px solid var(--t);padding:4px 9px;color:var(--t)}
+@media(max-width:900px){.casos{grid-template-columns:minmax(0,1fr)}}
+/* historia */
+.noche{background:#15120E;color:var(--crema);border-block:4px solid var(--t)}
+.noche .lead{color:#E2D6C2}
+.hist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.carteles{position:relative;min-height:640px}
+.cartel{position:absolute;border:4px solid var(--t);box-shadow:8px 8px 0 #000;padding:16px 14px;font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.92;text-align:center;color:var(--t);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cartel small{display:block;font:15px "Space Grotesk",sans-serif;font-weight:700;text-transform:none;letter-spacing:.01em;margin:8px 0}
+.c1{left:0;top:0;width:58%;background-color:var(--rosa);transform:rotate(-3deg);font-size:clamp(46px,6vw,74px)}
+.c1 .l2{color:#fff;-webkit-text-stroke:2px var(--t)}
+.c2{right:0;top:96px;width:48%;background-color:#F7E13A;transform:rotate(4deg);font-size:clamp(34px,4.2vw,52px)}
+.c2 .l2{background:var(--t);color:#F7E13A;display:block;margin:6px -14px;padding:6px 0}
+.c3{left:2%;bottom:20px;width:54%;background-color:#3FD0A4;transform:rotate(-1.5deg);font-size:clamp(30px,3.6vw,44px)}
+.foto{position:absolute;right:3%;bottom:0;width:34%;background:#fff;padding:8px 8px 30px;border:3px solid var(--t);transform:rotate(5deg);box-shadow:6px 6px 0 #000;color:var(--t);font:12px var(--px);text-align:center}
+.foto img{aspect-ratio:1;object-fit:cover;width:100%;margin-bottom:6px;border:2px solid var(--t)}
+.mafia{position:absolute;left:58%;top:-10px;transform:rotate(9deg);background:#1E1A16;color:var(--oro);border:3px solid var(--oro);font:12px var(--px);padding:8px 10px;cursor:pointer;min-height:44px;box-shadow:4px 4px 0 #000}
+.relato p{font-size:17px;max-width:62ch}
+.relato h3{font-size:24px;margin:26px 0 12px;color:var(--oro)}
+.hitos{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:4px solid var(--oro)}
+.hitos li{padding:4px 0 14px 18px;position:relative}
+.hitos li::before{content:"";position:absolute;left:-12px;top:9px;width:16px;height:16px;background:var(--oro);border:3px solid var(--t)}
+.hitos b{display:block;font:14px var(--px);color:var(--oro)}
+.avisoh{font-size:14px;background:#241E17;border:2px dashed var(--oro);padding:10px 12px;margin-top:20px}
+@media(max-width:900px){.hist{grid-template-columns:minmax(0,1fr)}.carteles{min-height:500px;max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:460px){.carteles{min-height:560px}.c2{top:130px}.foto{width:40%}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;align-items:start}
+.faq .cab{align-content:start}
+.faq details{background:var(--panel);border:4px solid var(--borde);box-shadow:5px 5px 0 var(--sombra);margin-bottom:14px}
+.faq summary{cursor:pointer;padding:14px 16px;font:18px var(--tit);list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+.faq summary::after{content:"+";font:22px var(--px)}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{border-bottom:4px solid var(--borde);background:var(--panel2)}
+.faq details p{padding:14px 16px 2px;margin:0 0 10px;color:var(--suave)}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* cierre y pie */
+.final{background:var(--mc);color:var(--t);border-block:4px solid var(--t);text-align:left}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.final h2{font-size:clamp(36px,6vw,72px)}
+.final p{font-size:18px;margin:12px 0 0;max-width:52ch}
+@media(max-width:720px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--t);color:#E8E0F0}
+.pie{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px;font-size:15px}
+.pie h4{font:13px var(--px);color:var(--oro);margin:0 0 10px;font-weight:400}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pie a{text-decoration:none}.pie a:hover{text-decoration:underline}
+.pie button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer;text-align:left}
+.pie button.lnk:hover{text-decoration:underline}
+.legal{border-top:2px solid #2C2838;margin-top:30px;padding-top:16px;font-size:13px;color:#A79FB8;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:820px){.pie{grid-template-columns:repeat(2,minmax(0,1fr))}.pie>div:first-child{grid-column:1/-1}}
+/* flotantes y modales */
+.waf{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:50;width:62px;height:62px;border-radius:50%;background:var(--verde);border:4px solid var(--t);box-shadow:4px 4px 0 var(--t);display:grid;place-items:center;color:var(--t)}
+.waf svg{width:32px;height:32px}
+.waf::after{content:"¿Hablamos?";position:absolute;right:72px;white-space:nowrap;font:12px var(--px);background:#fff;border:3px solid var(--t);padding:6px 8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.waf:hover::after{opacity:1}
+.velo{position:fixed;inset:0;z-index:80;background:rgba(16,16,24,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.velo.on{display:flex}
+.velo .win{width:min(760px,100%);max-height:88svh;display:flex;flex-direction:column;color:var(--ink)}
+.velo .cont{overflow:auto}
+.velo h3{font-size:20px;margin:18px 0 8px}
+.velo p,.velo li{font-size:15px}
+.cerrar{width:30px!important;height:28px!important;background:#D9D2C2;border:3px solid var(--t);cursor:pointer;font:14px var(--px);color:var(--t);padding:0;display:grid;place-items:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:90;background:var(--t);color:var(--crema);font:14px var(--px);padding:12px 16px;border:3px solid var(--oro);box-shadow:5px 5px 0 #000;transition:transform .25s;max-width:calc(100% - 32px)}
+#toast.on{transform:translate(-50%,0)}
+#fantasma{position:fixed;left:0;top:0;width:64px;pointer-events:none;z-index:60;opacity:0;transition:opacity .4s;filter:drop-shadow(3px 4px 0 rgba(16,16,24,.35))}
+/* Null rompe la página */
+body.roto main{filter:hue-rotate(150deg) contrast(1.15)}
+body.roto main .win,body.roto main .rap{transform:rotate(var(--r,1.5deg)) translate(var(--x,0),0)}
+body.roto main h2,body.roto .htxt h1{text-shadow:4px 0 var(--rojo),-4px 0 #3FF}
+.nullbox{position:fixed;inset:auto 16px 16px auto;z-index:85;width:min(360px,calc(100% - 32px));display:none}
+.nullbox.on{display:block;animation:entra .35s steps(5)}
+@keyframes entra{from{transform:translateY(40px);opacity:0}}
+.nullbox .vis{height:200px;background:radial-gradient(circle at 50% 70%,#B3202A55,transparent 60%),#1A0F24;display:grid;place-items:center;border-bottom:4px solid var(--t)}
+.nullbox .vis img{height:190px;width:auto}
+.tinta{background:var(--t);color:var(--crema);border-block:4px solid #000}
+.tinta .lead{color:#D9CFBF}
+.prueba{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(22px,3vw,40px);align-items:center}
+.prueba .win{color:var(--ink)}
+.prueba img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:4px solid var(--borde)}
+.cifra{font:clamp(56px,9vw,104px)/0.9 var(--tit);color:var(--oro);letter-spacing:-.03em}
+.cifra small{display:block;font:16px "Space Grotesk",sans-serif;font-weight:700;color:var(--crema);letter-spacing:0;margin-top:10px;max-width:34ch;line-height:1.4}
+.logros{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.logros li{display:flex;gap:10px;align-items:flex-start}
+.logros li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:var(--mc);border:2px solid var(--crema)}
+@media(max-width:900px){.prueba{grid-template-columns:minmax(0,1fr)}}
+.dolores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dol{display:flex;flex-direction:column}
+.dol .dib{height:104px;border-bottom:4px solid var(--t);display:grid;place-items:center;background:var(--c1)}
+.dol .dib svg{height:78px;width:auto}
+.dol .cont{display:flex;flex-direction:column;gap:10px;flex:1}
+.dol q{font:20px/1.15 var(--tit);quotes:"“" "”"}
+.dol .sol{font:13px var(--px);color:var(--mc)}
+.dol .gana{font-size:15px;margin:0}
+.dol .gana b{display:block;font-size:13px;text-transform:none}
+.dol .btn{margin-top:auto;align-self:flex-start}
+.tambien{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;align-items:center}
+.tambien span{font:13px var(--px);background:#FFFDF6;border:3px solid var(--t);padding:6px 10px}
+@media(max-width:1020px){.dolores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.dolores{grid-template-columns:minmax(0,1fr)}}
+.grupo{font:15px var(--px);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.grupo::after{content:"";flex:1;height:4px;background:var(--ink)}
+.casos+.grupo{margin-top:40px}
+.caso .lnk2{font-weight:700;justify-self:start}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="158 178 196 157"><g fill="currentColor"><rect x="229" y="182" width="54" height="42"/><rect x="194" y="235" width="54" height="42"/><rect x="264" y="235" width="54" height="42"/><rect x="162" y="289" width="55" height="42"/><rect x="295" y="289" width="55" height="42"/></g><g fill="#F47621"><polygon points="256,285 280,309 280,318 256,296 232,318 232,309"/><polygon points="256,309 280,331 232,331"/></g></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol>
+  <symbol id="papelera" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v2h4v2H1V3h4zM2 6h12l-1 9H3zm3 2v5h1V8zm3 0v5h1V8zm3 0v5h1V8z"/></symbol>
+  <symbol id="son" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M1 6h3l4-4h1v12H8l-4-4H1zm10 0h1v1h1v2h-1v1h-1zm2-3h1v1h1v8h-1v1h-1z"/></symbol>
+</svg>
+
+<header class="tareas">
+  <a class="inicio" href="#inicio" aria-label="MagnusCode, inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>MAGNUS</b>CODE</span></a>
+  <nav aria-label="Secciones">
+    <a href="#resultados">Resultados</a><a href="#soluciones">Soluciones</a><a href="#sin-riesgo">Sin riesgo</a><a href="#diagnostico">Diagnóstico</a><a href="#proyectos">Proyectos</a><a href="#historia">Quién soy</a><a href="#videos">Videos</a>
+  </nav>
+  <div class="tray">
+    <button class="ico" id="bSon" aria-pressed="false" title="Sonidos"><svg><use href="#son"/></svg><span class="oculto">Sonidos</span></button>
+    <button class="ico" id="bNull" title="Papelera"><svg><use href="#papelera"/></svg><span class="oculto">Abrir la papelera</span></button>
+    <div class="reloj" id="reloj" title="Hora de Cali">CALI --:--</div>
+    <a class="btn wa js-wa" data-txt="Hola Magnus, vi tu página y quiero el diagnóstico gratis para mi negocio." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Diagnóstico gratis</span></a>
+  </div>
+</header>
+
+<main>
+<!-- 1. GANCHO -->
+<section id="inicio" class="hero" aria-label="Inicio">
+  <div class="win esc">
+    <div class="bar ve"><b>cuarto_de_magnus.3d</b><span class="ctl"><i></i><i></i></span></div>
+    <div class="lienzo" id="lienzo">
+      <div class="grano" id="grano"></div>
+      <div class="planos" id="planos" aria-label="Cámaras"></div>
+      <span class="pista" id="pista">Toca la ventana: cambia la hora</span>
+    </div>
+  </div>
+  <div class="win htxt">
+    <span class="stk">Hecho en Cali</span>
+    <div class="bar na"><b>inicio.txt</b><span class="ctl"><i></i></span></div>
+    <div class="cont">
+      <h1>Webs, bots de WhatsApp y apps para que tu negocio <em>venda más y trabaje menos.</em></h1>
+      <p>Soy Magnus, de MagnusCode. Si tu negocio vive en un cuaderno, en Excel o en un WhatsApp que no da abasto, te lo resolvemos. Y antes de cobrarte, te mostramos una demo con tus propios datos.</p>
+      <div class="acc">
+        <a class="btn wa js-wa" data-txt="Hola Magnus, quiero el diagnóstico gratis para mi negocio." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Diagnóstico gratis</a>
+        <a class="btn cr" href="#resultados">Ver resultados</a>
+      </div>
+      <div class="chips"><span>Demo sin compromiso</span><span>Pago 50/50</span><span>Todo queda a tu nombre</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PRUEBA -->
+<section class="band tinta" id="resultados">
+  <div class="wrap prueba">
+    <div>
+      <div class="cifra">1.º en Google<small>Voltag Gym sale de primero al buscar gimnasios en Manzanares, Ciudad del Valle. Y ya aparece cuando le preguntas a la IA.</small></div>
+      <ul class="logros">
+        <li>Web y landing completas: planes, instalaciones, entrenadores, ubicación y preguntas frecuentes.</li>
+        <li>Posicionamiento en Google para que lo encuentren los del barrio, no la competencia.</li>
+        <li>Un tráiler cinematográfico del gimnasio para redes.</li>
+      </ul>
+      <div class="acc">
+        <a class="btn wa js-wa" data-txt="Hola Magnus, vi el caso de Voltag Gym. Quiero que mi negocio también aparezca en Google." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero eso para mi negocio</a>
+        <a class="btn cr" href="https://www.voltaggym.com/" target="_blank" rel="noopener">Ver voltaggym.com</a>
+      </div>
+    </div>
+    <a class="win" href="https://www.voltaggym.com/" target="_blank" rel="noopener" style="text-decoration:none">
+      <div class="bar na"><b>voltaggym.com</b><span class="ctl"><i></i><i></i></span></div>
+      <div class="cont" style="background:#141414;color:#fff;padding:clamp(18px,3vw,32px)">
+        <span style="font:12px var(--px);color:var(--oro)">Gimnasio en Manzanares</span>
+        <div style="font:clamp(26px,3.4vw,40px)/1.02 var(--tit);margin:8px 0 14px;text-transform:uppercase">El gym que tu barrio merecía</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font:12px var(--px)">
+          <span style="border:2px solid var(--oro);padding:8px">Planes</span><span style="border:2px solid var(--oro);padding:8px">Entrenadores</span><span style="border:2px solid var(--oro);padding:8px">Ubicación</span>
+        </div>
+        <div style="margin-top:16px;background:#fff;color:#101018;border:3px solid var(--oro);padding:10px 12px;font-size:14px"><b style="font:12px var(--px);color:#1E7A4F">GOOGLE · gimnasio manzanares</b><br><b>1. Voltag Gym</b> · voltaggym.com</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- 3. DOLOR → SOLUCIÓN -->
+<section class="band oro" id="soluciones">
+  <div class="wrap">
+    <div class="cab"><h2>¿Cuál de estas te suena?</h2><p class="lead">No te vendemos tecnología. Te quitamos el problema que te está costando ventas y horas.</p></div>
+    <div class="dolores" id="listaDol"></div>
+    <div class="tambien"><b style="font:15px var(--tit);margin-right:6px">También hacemos:</b><span>Menús digitales</span><span>Webs para centros comerciales</span><span>Puntos de venta (POS)</span><span>Paneles y CRM</span><span>Automatizar Excel</span></div>
+  </div>
+</section>
+
+<!-- 4. SIN RIESGO -->
+<section class="band" id="sin-riesgo">
+  <div class="wrap">
+    <div class="cab"><h2>Sin riesgo para ti</h2><p class="lead">Sabemos que muchos ya pagaron por algo que no sirvió. Por eso trabajamos así. Precios accesibles: ni regalados ni altos, y te damos el valor exacto en el diagnóstico.</p></div>
+    <div class="ruta" id="ruta">
+      <svg class="carta" viewBox="0 0 29 20" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="27" height="18" fill="#FFF1D6" stroke="#101018" stroke-width="2"/><path d="M2 2l12 9 12-9" fill="none" stroke="#101018" stroke-width="2"/><rect x="20" y="12" width="5" height="5" fill="#B3202A"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CONVERSIÓN -->
+<section class="band" id="diagnostico" style="padding-top:0">
+  <div class="wrap">
+    <div class="cab"><h2>Diagnóstico en 30 segundos</h2><p class="lead">Responde tres preguntas y te armamos el mensaje para WhatsApp. Tú decides si lo envías.</p></div>
+    <div class="diag">
+      <form class="win" id="fDiag" novalidate>
+        <div class="bar"><b>diagnostico.exe</b><span class="ctl"><i></i><i></i></span></div>
+        <div class="cont" id="preguntas"></div>
+      </form>
+      <aside class="win res" aria-live="polite">
+        <div class="bar na"><b>resultado.txt</b><span class="ctl"><i></i></span></div>
+        <div class="cont">
+          <span style="font:13px var(--px)">Te recomendamos</span>
+          <div class="reco" id="reco"></div>
+          <p id="porque" style="font-size:15px;color:var(--suave);margin:0"></p>
+          <div class="msg" id="msg"></div>
+          <label class="aut"><input type="checkbox" id="autoriza"><span>Autorizo a MagnusCode a usar estos datos para responder mi solicitud, según la <button type="button" class="js-pol" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">política de tratamiento de datos</button> (Ley 1581 de 2012).</span></label>
+          <div class="acc">
+            <a class="btn wa" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg><use href="#wa"/></svg>Enviar por WhatsApp</a>
+            <button class="btn cr sm" type="button" id="copiar">Copiar mensaje</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROYECTOS -->
+<section class="band" id="proyectos" style="padding-top:0">
+  <div class="wrap">
+    <div class="cab"><h2>Lo que ya construimos</h2><p class="lead">Proyectos reales, en producción o en camino. Sin clientes inventados.</p></div>
+    <p class="grupo">Para negocios</p>
+    <div class="casos" id="listaCasos"></div>
+    <p class="grupo">Productos propios de MagnusCode</p>
+    <div class="casos" id="listaProd"></div>
+  </div>
+</section>
+
+<!-- 7. QUIÉN SOY -->
+<section class="band noche" id="historia">
+  <div class="wrap hist">
+    <div class="carteles">
+      <div class="cartel c1">Alea<br><span class="l2">iacta</span><br>est<small>La suerte está echada. Julio César, antes de cruzar el Rubicón.</small></div>
+      <div class="cartel c2">De Magüí<span class="l2">a la Icesi</span>por mérito<small>Del Pacífico nariñense a Cali</small></div>
+      <div class="cartel c3">453 ICFES<br>Beca 100 %</div>
+      <figure class="foto" style="margin:0"><img src="img/perfil.jpg" alt="Magnus, el avatar 3D de Juan, con gafas y chaqueta negra" loading="lazy">Magnus, versión 3D</figure>
+      <button class="mafia" id="bMafia" type="button">póster secreto</button>
+    </div>
+    <div class="relato">
+      <div class="cab" style="margin-bottom:18px"><h2>Quién está detrás</h2></div>
+      <p>Me llamo Juan Miguel Guerrero, tengo 18 años y en internet soy Magnus, por Alejandro Magno, mi mayor ídolo. Nací en Magüí Payán, Nariño, en pleno Pacífico colombiano.</p>
+      <p>En 2015 me fui a vivir a Tumaco con mi papá, y allá conocí el internet. En 2018 llegué a Cali con mi mamá, al oriente de la ciudad. Siempre fui el mejor de mi colegio: saqué 453 en el ICFES y con eso me gané una beca del 100 % para estudiar Ingeniería de Sistemas en la Icesi.</p>
+      <p>MagnusCode es cómo llevo lo que aprendo a negocios reales mientras estudio. Y lo que me mueve es llevar tecnología a donde no llega: por eso estoy construyendo Miwapi, un delivery para mi propio pueblo.</p>
+      <h3>La ruta</h3>
+      <ol class="hitos">
+        <li><b>2008 · Magüí Payán</b>Donde empieza todo, en el Pacífico nariñense.</li>
+        <li><b>2015 · Tumaco</b>Conozco el internet.</li>
+        <li><b>2018 · Cali</b>Llego con mi mamá al oriente de Cali.</li>
+        <li><b>453 en el ICFES</b>Beca del 100 % en Ingeniería de Sistemas, Universidad Icesi.</li>
+        <li><b>MagnusCode</b>Clientes reales mientras estudio. Voltag Gym sale de primero en Google en su zona.</li>
+        <li><b>Ahora</b>Miwapi para Magüí Payán, Manito para los universitarios y agenda abierta para tu negocio.</li>
+      </ol>
+      <div class="acc" style="margin-top:22px">
+        <a class="btn wa js-wa" data-txt="Hola Magnus, leí tu historia y quiero trabajar contigo en mi negocio." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Trabajemos juntos</a>
+        <a class="btn cr" href="https://www.linkedin.com/in/juan-miguel-guerrero-8205293b2" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. UNIVERSO MAGNUS -->
+<section class="band selva" id="videos">
+  <div class="wrap">
+    <div class="cab"><h2>Aprende con Magnus en TikTok</h2><p class="lead">Videos cortos donde Magnus, el fantasma Magnito y el villano Null te muestran qué gana tu negocio con cada tecnología, sin tecnicismos. Tócalos para cambiarles la cara; arrástralos para girarlos.</p></div>
+    <div class="elenco" id="cards"></div>
+    <h3 style="font-size:26px;margin:44px 0 18px">Las series</h3>
+    <div class="series" id="listaSeries"></div>
+    <div class="rapidos" id="rapidos" style="margin-top:34px"></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="cab"><h2>Preguntas frecuentes</h2><p class="lead">Lo que casi todos preguntan antes de escribir.</p><div><a class="btn wa js-wa" data-txt="Hola Magnus, tengo una pregunta sobre mi negocio." href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pregúntame</a></div></div>
+    <div id="listaFaq"></div>
+  </div>
+</section>
+
+<section class="band final" aria-label="Contacto">
+  <div class="wrap">
+    <div><h2>¿Qué le quita tiempo a tu negocio?</h2><p>Cuéntamelo en un mensaje. El diagnóstico es gratis y sales con una idea clara de qué hacer, lo hagamos juntos o no.</p></div>
+    <a class="btn wa js-wa" data-txt="Hola Magnus, quiero el diagnóstico gratis para mi negocio." href="#" target="_blank" rel="noopener" style="font-size:20px;min-height:64px"><svg><use href="#wa"/></svg>Escríbeme</a>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <a class="inicio" href="#inicio" style="display:inline-flex;margin-bottom:14px"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>MAGNUS</b>CODE</span></a>
+        <p>MagnusCode Soluciones Digitales. Webs, bots, automatizaciones y apps a medida para negocios y PyMEs de Cali y toda Colombia.</p>
+        <p style="font:13px var(--px);color:var(--oro)">Alea iacta est.</p>
+      </div>
+      <div><h4>Contacto</h4><ul id="contacto"></ul></div>
+      <div><h4>Sígueme</h4><ul id="redesPie"></ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><button class="lnk js-pol" type="button">Tratamiento de datos</button></li>
+        <li>Atención: lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m.</li>
+      </ul></div>
+    </div>
+    <div class="legal"><span id="razon"></span><span>Magnus, Magnito y Null son personajes de ficción de la marca.</span></div>
+  </div>
+</footer>
+
+<a class="waf js-wa" data-txt="Hola Magnus, vi tu página y quiero hablar de mi negocio." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+<img id="fantasma" alt="" aria-hidden="true">
+<div id="toast" role="status"></div>
+
+<div class="velo" id="vPol" role="dialog" aria-modal="true" aria-labelledby="tPol">
+  <div class="win"><div class="bar"><b id="tPol">politica_de_datos.txt</b><span class="ctl"><button class="cerrar" data-cerrar>x</button></span></div>
+  <div class="cont" id="polTxt"></div></div>
+</div>
+<div class="velo" id="vMafia" role="dialog" aria-modal="true" aria-labelledby="tMafia">
+  <div class="win" style="width:min(520px,100%)"><div class="bar ro"><b id="tMafia">poster_secreto.png</b><span class="ctl"><button class="cerrar" data-cerrar>x</button></span></div>
+  <div class="cont"><img src="img/mafia.png" alt="Póster de la mafia de PayPal en pixel art, el mismo que cuelga en el cuarto de Magnus" style="width:100%;image-rendering:pixelated;border:3px solid var(--borde)" loading="lazy">
+  <p style="margin-top:12px">La mafia de PayPal: un grupo de amigos que fundó una empresa y después fundó media industria. Este póster cuelga encima del escritorio de Magnus. Búscalo en el cuarto 3D.</p></div></div>
+</div>
+<div class="win nullbox" id="nullbox" role="alertdialog" aria-labelledby="tNull">
+  <div class="bar ro"><b id="tNull">null.exe ha tomado el control</b></div>
+  <div class="vis"><img id="nullImg" alt="Null, el villano con corona" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+  <div class="cont"><p style="font:15px var(--px);margin-bottom:14px">"Abriste la papelera sin validar nada. Interesante."</p>
+  <button class="btn sm" id="arreglar" type="button">Que Magnus lo arregle</button></div>
+</div>
+
+<script>
+{
+// ====== DATOS EDITABLES ======
+const D = {
+  whatsapp: { num: '573241241417', ver: '+57 324 124 1417' },
+  razon: 'MagnusCode Soluciones Digitales',
+  redes: [
+    { n: 'TikTok', u: '@magnusscode', url: 'https://www.tiktok.com/@magnusscode', c: '#101018', ic: 'M10 2h3v2h2v2h3v3h-4v7a4 4 0 1 1-4-4v3a1 1 0 1 0 1 1z' },
+    { n: 'Instagram', u: '@magnusscode', url: 'https://www.instagram.com/magnusscode', c: '#FF6FA8', ic: 'M5 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10h10V5zm5 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm3.5-1.5h1v1h-1z' },
+    { n: 'LinkedIn', u: 'Juan Miguel Guerrero', url: 'https://www.linkedin.com/in/juan-miguel-guerrero-8205293b2', c: '#1E7A4F', ic: 'M3 7h3v10H3zm1.5-5a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM8 7h3v1.5C11.6 7.5 12.7 7 14 7c2.4 0 3 1.6 3 4v6h-3v-5.5c0-1.2-.3-2-1.4-2S11 10.3 11 11.5V17H8z' },
+    { n: 'GitHub', u: 'juanpps', url: 'https://github.com/juanpps', c: '#F47621', ic: 'M10 1a9 9 0 0 0-2.8 17.5c.4.1.6-.2.6-.4v-1.6c-2.5.5-3-1.1-3-1.1-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4 1 1.4 1 .8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4.1-1-4.1-4.4 0-1 .4-1.8 1-2.4-.1-.2-.4-1.2.1-2.4 0 0 .8-.2 2.5.9a8.600 8.600 0 0 1 4.5 0c1.7-1.1 2.5-.9 2.5-.9.5 1.2.2 2.2.1 2.4.6.6 1 1.4 1 2.4 0 3.4-2.1 4.2-4.1 4.4.3.3.6.8.6 1.6v2.4c0 .2.2.5.6.4A9 9 0 0 0 10 1z' },
+  ],
+};
+const wa = (t) => 'https://wa.me/' + D.whatsapp.num + '?text=' + encodeURIComponent(t);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (s) => document.querySelector(s);
+const WA = '<svg><use href="#wa"/></svg>';
+
+// ---- sonido ----
+const SFX = {}; let sonido = false;
+try { sonido = localStorage.getItem('mc-son') === '1'; } catch (e) {}
+const suena = (n) => { if (!sonido) return; try { const a = SFX[n] || (SFX[n] = new Audio('sfx/' + n + '.wav')); a.currentTime = 0; a.volume = .5; a.play().catch(() => {}); } catch (e) {} };
+window.mcSuena = suena;
+const bSon = $('#bSon'); bSon.setAttribute('aria-pressed', String(sonido));
+bSon.onclick = () => { sonido = !sonido; bSon.setAttribute('aria-pressed', String(sonido)); try { localStorage.setItem('mc-son', sonido ? '1' : '0'); } catch (e) {} suena('pop'); toast(sonido ? 'Sonidos activados' : 'Silencio'); };
+function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); }
+window.mcToast = toast;
+
+// ---- reloj de Cali ----
+const reloj = () => { $('#reloj').textContent = 'CALI ' + new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); };
+reloj(); setInterval(reloj, 15000);
+
+// ---- dolores → soluciones (la oferta) ----
+const ICS = {
+  cuaderno: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect x="4" y="2" width="16" height="26" fill="#fff" stroke="#101018" stroke-width="2"/><rect x="6" y="7" width="11" height="2" fill="#aaa"/><rect x="6" y="12" width="11" height="2" fill="#aaa"/><rect x="6" y="17" width="8" height="2" fill="#B3202A"/><path d="M21 15h6" stroke="#101018" stroke-width="2"/><path d="M25 12l3 3-3 3" fill="none" stroke="#101018" stroke-width="2"/><rect x="29" y="4" width="10" height="22" fill="#fff" stroke="#101018" stroke-width="2"/><rect x="31" y="8" width="6" height="4" fill="#F47621"/><rect x="31" y="14" width="6" height="4" fill="#F2C230"/><rect x="31" y="20" width="6" height="3" fill="#1E7A4F"/></svg>',
+  wa: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect x="3" y="3" width="22" height="13" fill="#DCF8C6" stroke="#101018" stroke-width="2"/><path d="M7 16v5l5-5" fill="#DCF8C6" stroke="#101018" stroke-width="2"/><rect x="15" y="12" width="22" height="13" fill="#fff" stroke="#101018" stroke-width="2"/><rect x="7" y="7" width="12" height="2" fill="#101018"/><rect x="19" y="16" width="14" height="2" fill="#101018"/><rect x="19" y="20" width="9" height="2" fill="#F47621"/></svg>',
+  google: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect x="2" y="3" width="36" height="24" fill="#fff" stroke="#101018" stroke-width="2"/><rect x="5" y="6" width="22" height="5" fill="#fff" stroke="#101018"/><rect x="5" y="14" width="4" height="4" fill="#F2C230"/><rect x="11" y="14" width="20" height="2" fill="#101018"/><rect x="5" y="20" width="4" height="4" fill="#ccc"/><rect x="11" y="20" width="14" height="2" fill="#aaa"/><circle cx="31" cy="8" r="3" fill="none" stroke="#101018" stroke-width="2"/><path d="M33 10l3 3" stroke="#101018" stroke-width="2"/></svg>',
+  cal: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect x="6" y="4" width="28" height="24" fill="#fff" stroke="#101018" stroke-width="2"/><rect x="7" y="5" width="26" height="5" fill="#B3202A"/><rect x="11" y="1" width="3" height="6" fill="#101018"/><rect x="26" y="1" width="3" height="6" fill="#101018"/><rect x="10" y="13" width="4" height="4" fill="#ccc"/><rect x="16" y="13" width="4" height="4" fill="#ccc"/><rect x="22" y="13" width="4" height="4" fill="#F47621"/><rect x="28" y="13" width="3" height="4" fill="#ccc"/><rect x="10" y="20" width="4" height="4" fill="#ccc"/><rect x="16" y="20" width="4" height="4" fill="#1E7A4F"/><rect x="22" y="20" width="4" height="4" fill="#ccc"/></svg>',
+  tienda: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><path d="M4 8h32l-3 14H8z" fill="#fff" stroke="#101018" stroke-width="2"/><path d="M1 4h5l3 4" fill="none" stroke="#101018" stroke-width="2"/><circle cx="12" cy="26" r="2.5" fill="#101018"/><circle cx="29" cy="26" r="2.5" fill="#101018"/><rect x="12" y="11" width="6" height="7" fill="#B3202A"/><rect x="20" y="11" width="6" height="7" fill="#1E7A4F"/><rect x="28" y="11" width="4" height="7" fill="#F2C230"/></svg>',
+  app: '<svg viewBox="0 0 40 30" shape-rendering="crispEdges"><rect x="13" y="1" width="15" height="28" fill="#fff" stroke="#101018" stroke-width="2"/><rect x="15" y="5" width="11" height="4" fill="#101018"/><rect x="15" y="11" width="5" height="5" fill="#F2C230"/><rect x="21" y="11" width="5" height="5" fill="#F47621"/><rect x="15" y="18" width="5" height="5" fill="#1E7A4F"/><rect x="21" y="18" width="5" height="5" fill="#B3202A"/></svg>',
+};
+const DOL = [
+  { k: 'cuaderno', c: '#FFE0C2', q: 'Llevo todo en un cuaderno o en un Excel que ya nadie entiende.', sol: 'De Excel a app web', gana: 'Sabes qué tienes, qué vendiste y quién te debe, desde el celular y sin hacer cuentas a mano.' },
+  { k: 'wa', c: '#D5F5D5', q: 'No doy abasto contestando WhatsApp y se me van clientes.', sol: 'Bot de WhatsApp', gana: 'Respuestas al instante a cualquier hora, catálogo y pedidos, con la API oficial y tu propio número.' },
+  { k: 'google', c: '#FFF1D6', q: 'Me buscan en Google y salen otros.', sol: 'Web con posicionamiento', gana: 'Que los clientes de tu zona te encuentren primero a ti. Como Voltag Gym.' },
+  { k: 'cal', c: '#F9D9C9', q: 'Las citas se me cruzan y la gente no llega.', sol: 'Agenda de citas', gana: 'Tus clientes reservan solos, reciben recordatorio y tú llenas los huecos con la lista de espera.' },
+  { k: 'tienda', c: '#FFD3E4', q: 'Mis productos están regados en fotos y estados.', sol: 'Catálogo o menú digital', gana: 'El cliente arma su pedido solo y te llega listo por WhatsApp, como en X Litro o Casa Lamad.' },
+  { k: 'app', c: '#E6E1D3', q: 'Necesito algo que no existe para mi negocio.', sol: 'App a medida', gana: 'Una herramienta hecha para tu forma de trabajar: punto de venta, panel, CRM o lo que haga falta.' },
+];
+$('#listaDol').innerHTML = DOL.map((d) => `<article class="win dol"><div class="dib" style="--c1:${d.c}">${ICS[d.k]}</div><div class="cont"><q>${d.q}</q><span class="sol">Solución: ${d.sol}</span><p class="gana"><b>Lo que ganas</b>${d.gana}</p><a class="btn wa sm" href="${wa('Hola Magnus, me interesa: ' + d.sol + '. ' + d.q)}" target="_blank" rel="noopener">${WA}Quiero esto</a></div></article>`).join('');
+
+// ---- sin riesgo ----
+const PASOS = [
+  ['Demo sin compromiso', 'Antes de cobrarte, te mostramos cómo se vería con tus productos, tus citas o tu Excel. Por Google Meet o en persona en Cali.'],
+  ['Pago 50/50', 'La mitad para arrancar y la otra mitad solo cuando lo ves funcionando.'],
+  ['Todo a tu nombre', 'El dominio y la infraestructura quedan a nombre de tu negocio. No dependes de nosotros.'],
+  ['Mantenimiento', 'Seguimos contigo después de entregar: ajustes, soporte y que todo siga funcionando.'],
+];
+$('#ruta').insertAdjacentHTML('beforeend', PASOS.map(([t, d], i) => `<div class="win paso"><div class="cont"><span class="num">${i + 1}</span><h3>${t}</h3><p>${d}</p></div></div>`).join(''));
+
+// ---- diagnóstico ----
+const PREG = [
+  { id: 'tipo', t: '¿Qué tipo de negocio tienes?', o: ['Tienda o almacén', 'Restaurante o comidas', 'Gimnasio', 'Belleza o estética', 'Servicios o consultorio', 'Otro'] },
+  { id: 'dolor', t: '¿Qué te quita más tiempo o ventas?', o: ['Todo en cuaderno o Excel', 'Contestar WhatsApp', 'No me encuentran en Google', 'Citas que se cruzan', 'Mostrar productos y tomar pedidos', 'Necesito algo a medida'] },
+  { id: 'cuando', t: '¿Para cuándo lo quieres?', o: ['Lo antes posible', 'Este mes', 'Solo estoy explorando'] },
+];
+$('#preguntas').innerHTML = PREG.map((q, k) => `<fieldset class="preg"><legend>${k + 1}. ${q.t}</legend><div class="ops">${q.o.map((o, j) => `<label><input type="radio" name="${q.id}" id="${q.id}${j}" value="${j}" ${j === (k === 1 ? 1 : 0) ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div></fieldset>`).join('') +
+  `<div class="campos"><label for="nombre">Tu nombre (opcional)<input id="nombre" autocomplete="given-name" placeholder="Ej.: Carolina"></label><label for="negocio">Nombre del negocio (opcional)<input id="negocio" autocomplete="organization" placeholder="Ej.: Panadería La Ermita"></label><label for="ciudad">Ciudad<input id="ciudad" autocomplete="address-level2" value="Cali"></label></div>`;
+const f = $('#fDiag');
+function armar() {
+  const v = (n) => +((f.querySelector(`input[name=${n}]:checked`) || {}).value || 0);
+  const P = (n, i) => PREG.find((q) => q.id === n).o[i];
+  const nom = $('#nombre').value.trim(), neg = $('#negocio').value.trim(), ciu = $('#ciudad').value.trim();
+  const d = DOL[v('dolor')];
+  $('#reco').textContent = d.sol;
+  $('#porque').textContent = d.gana;
+  const txt = `Hola Magnus${nom ? ', soy ' + nom : ''}${neg ? ' de ' + neg : ''}${ciu ? ' (' + ciu + ')' : ''}.\nMi negocio: ${P('tipo', v('tipo')).toLowerCase()}.\nLo que más me quita tiempo o ventas: ${P('dolor', v('dolor')).toLowerCase()}.\nLo quiero: ${P('cuando', v('cuando')).toLowerCase()}.\nMe interesa: ${d.sol}. ¿Me muestras una demo?`;
+  $('#msg').textContent = txt;
+  const ok = $('#autoriza').checked;
+  const b = $('#enviar'); b.href = ok ? wa(txt) : '#'; b.setAttribute('aria-disabled', String(!ok));
+  return txt;
+}
+f.addEventListener('input', armar);
+f.addEventListener('change', () => suena('pop'));
+f.addEventListener('submit', (e) => e.preventDefault());
+$('#autoriza').addEventListener('change', (e) => { armar(); if (e.target.checked) suena('ding'); });
+$('#enviar').addEventListener('click', (e) => { if (!$('#autoriza').checked) { e.preventDefault(); toast('Primero marca la autorización de datos'); } });
+$('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(armar()); toast('Mensaje copiado'); } catch (e) { toast('No se pudo copiar: selecciónalo a mano'); } };
+armar();
+
+// ---- proyectos ----
+const caso = (c) => `<article class="win caso"><span class="demo" style="background:${c.tagc || 'var(--oro)'}">${c.tag}</span><div class="bar ${c.bar || ''}"><b>${c.n.toLowerCase().replace(/ /g, '_')}</b></div><div class="cont"><span style="font:12px var(--px);color:var(--suave)">${c.tipo}</span><h3>${c.n}</h3><p class="antes">${c.a}</p>${c.d ? `<p class="desp">${c.d}</p>` : ''}${c.url ? `<a class="lnk2" href="${c.url}" target="_blank" rel="noopener">${c.btn || 'Verlo en vivo'}</a>` : ''}</div></article>`;
+const CASOS = [
+  { n: 'Voltag Gym', bar: 'na', tipo: 'Gimnasio · Manzanares, Ciudad del Valle', tag: 'EN VIVO', tagc: 'var(--verde)', a: 'Web y landing del gimnasio, con planes, instalaciones, entrenadores y ubicación. Más un tráiler cinematográfico.', d: 'Resultado: sale de primero en Google al buscar gimnasios en Manzanares.', url: 'https://www.voltaggym.com/', btn: 'voltaggym.com' },
+  { n: 'X Litro', bar: 'or', tipo: 'Mojitos · Cali', tag: 'EN VIVO', tagc: 'var(--verde)', a: 'Carta digital: el cliente elige sabor y tamaño, filtra con o sin licor, escoge recoger o domicilio y envía el pedido por WhatsApp.', url: 'https://xlitro.netlify.app/', btn: 'xlitro.netlify.app' },
+  { n: 'Casa Lamad', bar: 'ro', tipo: 'Restaurante · arroz al wok', tag: 'EN VIVO', tagc: 'var(--verde)', a: 'Menú digital con panel de administración para que el restaurante cambie platos y precios sin ayuda.', url: 'https://casalamadmenu.netlify.app/', btn: 'Ver el menú' },
+];
+const PROD = [
+  { n: 'Miwapi', bar: 've', tipo: 'Delivery para municipios rurales', tag: 'BETA', a: 'Conecta tiendas y clientes en Magüí Payán, donde no hay apps de domicilios. Pensada para celulares de gama baja y redes lentas, con pedido guiado por voz para los mayores.' },
+  { n: 'Manito', bar: '', tipo: 'App para universitarios', tag: 'EN DESARROLLO', a: '"Tu parcero para la U": tareas y materias, la nota que te falta para ganar, contador de fallas y trabajos en grupo sin drama.', url: 'https://manito-pruebas.manito-universidad.workers.dev/landing', btn: 'Ver Manito' },
+  { n: 'Método Raptor', bar: 'na', tipo: 'Preparación ICFES', tag: 'PLATAFORMA', a: 'Simulacros, calificación con motor propio y reportes de puntaje por estudiante y por tutor. Hecho por alguien que sacó 453.' },
+  { n: 'Agenda de citas', bar: 'ro', tipo: 'Estéticas, barberías y uñas', tag: 'EN DESARROLLO', a: 'Reservas, recordatorios, tarjeta de fidelidad, lista de espera y varios profesionales con comisiones.' },
+  { n: 'Preuniversitario', bar: 'or', tipo: 'Nivelación para admitidos', tag: 'EN VALIDACIÓN', a: 'Campus virtual con juegos para llegar preparado al primer semestre. Piloto en la Icesi en 2027.' },
+  { n: 'Tu negocio', bar: 'ti', tipo: '¿El siguiente caso?', tag: 'CUPO ABIERTO', tagc: 'var(--rosa)', a: 'Cuéntame qué te quita tiempo y te muestro una demo con tus datos.', url: wa('Hola Magnus, quiero que mi negocio sea tu siguiente caso.'), btn: 'Escribir por WhatsApp' },
+];
+$('#listaCasos').innerHTML = CASOS.map(caso).join('');
+$('#listaProd').innerHTML = PROD.map(caso).join('');
+
+// ---- universo Magnus: elenco (el 3D lo pinta el módulo), series y redes ----
+const PJ = [
+  { id: 'magnus', n: 'Magnus', rol: 'El que sabe (casi siempre)', c: '#F47621', serie: 'Bitácora MagnusCode', txt: 'Avatar de Juan, con sus gafas y el logo en la camiseta. Criterio, calma e ironía.', frases: ['Primero entendemos tu negocio. Después el código.', '¿Lo probaste en producción? ...claro que sí.', 'Esto se arregla con un ID único.', 'Respira. Lee el error completo.'] },
+  { id: 'alejandro', n: 'Magnito', rol: 'Fantasma aprendiz, el pequeño Magno', c: '#F2C230', serie: 'Magnito aprende', txt: 'Entusiasta y temerario. Quiere conquistarlo todo, empezando por producción un viernes. Cambia de oficio en cada video.', frases: ['¡Conquistemos producción!', 'Soy cartero: llevo tu pedido al servidor.', '¿Y si le damos clic otra vez?', '¡Lo aprendí en un video de 30 segundos!'] },
+  { id: 'dario', n: 'Null', rol: 'El valor nulo', c: '#3A1216', serie: 'Null lo rompe', txt: 'Aparece poco y nunca explica todo. Abre un hueco justo en la solución que Magnus acaba de enseñar. Molesta, pero tiene razón.', frases: ['Yo me encargo del lunes.', 'Validaste el botón. ¿Y el servidor?', 'Pedido número 48.', '...'] },
+];
+$('#cards').innerHTML = PJ.map((p, i) => `<article class="win pj" data-i="${i}">
+  <div class="bar ${['na', 'or', 'ro'][i]}"><b>${p.n.toLowerCase()}.obj</b><span class="ctl"><i></i></span></div>
+  <div class="vis" style="--c1:${p.c}" data-pj="${p.id}" role="button" tabindex="0" aria-label="Cambiar la expresión de ${p.n}"><div class="fb">cargando 3D...</div><div class="glob">${esc(p.frases[0])}</div><span class="tag">${p.serie}</span></div>
+  <div class="cont"><h3>${p.n}</h3><span class="rol">${p.rol}</span><p style="margin:0">${p.txt}</p>
+  <div class="ctls"><button type="button" data-acc="cara">Otra cara</button>${p.id === 'alejandro' ? '<button type="button" data-acc="skin">Vestuario</button>' : ''}<button type="button" data-acc="girar">Girar</button></div></div></article>`).join('');
+window.mcPJ = PJ;
+const SERIES = [
+  { n: 'Magnito aprende', img: 's_escritorio', t: 'La tecnología explicada con cosas que se ven: la API es una carta y el servidor, una oficina de correos.', ep: 'Ep. 001: la API y el error 429' },
+  { n: 'Null lo rompe', img: 's_guarida', t: 'Errores y seguridad. Null encuentra el hueco y Magnus te muestra cómo cerrarlo antes de que te cueste plata.', ep: 'Próximamente' },
+  { n: 'Noticias del imperio', img: 's_imperio', t: 'Lo nuevo en tecnología y qué significa para tu negocio, desde el templo de servidores de Magnito.', ep: 'Próximamente' },
+  { n: 'Bitácora MagnusCode', img: 's_cuarto', t: 'Proyectos reales por dentro: lo que construimos para negocios, lo que salió bien y lo que no.', ep: 'Próximamente' },
+];
+$('#listaSeries').innerHTML = SERIES.map((s) => `<a class="win serie" href="${D.redes[0].url}" target="_blank" rel="noopener" style="text-decoration:none"><img src="img/${s.img}.jpg" alt="Escenario de ${s.n}" loading="lazy"><div class="cont"><h3>${s.n}</h3><p>${s.t}</p><span class="ep">${s.ep}</span></div></a>`).join('');
+$('#rapidos').innerHTML = D.redes.map((r) => `<a class="rap" href="${r.url}" target="_blank" rel="noopener"><span class="ic" style="background:${r.c}"><svg viewBox="0 0 20 20"><path fill="currentColor" d="${r.ic}"/></svg></span><span><b>${r.n}</b><small>${esc(r.u)}</small></span></a>`).join('');
+
+// ---- FAQ ----
+const FAQ = [
+  ['¿Cuánto cuesta?', 'Depende de lo que necesites y del tamaño de tu negocio. Manejamos precios accesibles, ni regalados ni altos, y en el diagnóstico gratis te damos el valor exacto antes de empezar.'],
+  ['¿Y si no me gusta?', 'Por eso primero ves una demo con tus datos. Pagas la mitad para arrancar y la otra mitad solo cuando lo ves funcionando.'],
+  ['¿El dominio y la página de quién son?', 'Tuyos. El dominio y la infraestructura quedan a nombre de tu negocio, para que no dependas de nadie.'],
+  ['¿Solo trabajan en Cali?', 'No. Trabajamos con negocios de toda Colombia por Google Meet y WhatsApp. En Cali y alrededores también podemos ir a tu negocio.'],
+  ['¿Los bots de WhatsApp son seguros?', 'Los hacemos con la API oficial de WhatsApp Business y un número propio para tu negocio, dentro de las reglas de Meta. Y cuando hace falta, la conversación pasa a una persona.'],
+  ['¿Qué hacen con mis datos?', 'Solo los usamos para responder tu solicitud y nunca los vendemos. Puedes pedir que los borremos cuando quieras. Lee la política de tratamiento de datos al final de la página.'],
+];
+$('#listaFaq').innerHTML = FAQ.map(([q, r], i) => `<details ${i === 0 ? 'open' : ''}><summary>${q}</summary><p>${r}</p></details>`).join('');
+
+// ---- pie ----
+for (const a of document.querySelectorAll('.js-wa')) a.href = wa(a.dataset.txt);
+$('#redesPie').innerHTML = D.redes.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${r.n}</a></li>`).join('');
+$('#contacto').innerHTML = `<li><a href="${wa('Hola Magnus')}" target="_blank" rel="noopener">WhatsApp ${D.whatsapp.ver}</a></li><li>Cali, Valle del Cauca</li>`;
+$('#razon').textContent = `© 2026 ${D.razon}. Cali, Colombia.`;
+
+// ---- política ----
+$('#polTxt').innerHTML = `<p><span class="ej">BORRADOR</span> Texto base para revisar con un abogado antes de publicar. Vigente desde el 9 de diciembre de 2026.</p>
+<h3>Quién es el responsable</h3><p>${D.razon}, Cali, Colombia. Canal para temas de datos: WhatsApp ${D.whatsapp.ver}. <span class="ej">POR CONFIRMAR</span> documento del responsable y un correo de contacto.</p>
+<h3>Qué datos recogemos</h3><p>Los que tú escribes: nombre, nombre del negocio, ciudad, tipo de negocio y lo que nos cuentes por WhatsApp. Esta página no guarda datos en un servidor ni usa cookies de seguimiento: el diagnóstico solo arma un mensaje que tú decides enviar.</p>
+<h3>Para qué los usamos</h3><ul><li>Responder tu solicitud y hacer el diagnóstico.</li><li>Enviarte la propuesta y hacer seguimiento al proyecto.</li><li>Contarte de servicios nuevos, solo si nos lo autorizas aparte.</li></ul>
+<h3>Tus derechos (Ley 1581 de 2012)</h3><ul><li>Conocer, actualizar y rectificar tus datos.</li><li>Pedir prueba de la autorización que nos diste.</li><li>Saber cómo usamos tus datos.</li><li>Revocar la autorización o pedir que los borremos.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li><li>Consultar tus datos gratis.</li></ul>
+<p>Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles.</p>
+<h3>Cuándo te contactamos (Ley 2300 de 2023)</h3><p>Solo por el canal que tú elijas y en estos horarios: lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m. Nunca domingos ni festivos. Si nos escribes tú primero fuera de ese horario, te respondemos en tu conversación.</p>
+<h3>Seguridad</h3><p>Guardamos tu información con acceso restringido y no la vendemos ni la compartimos, salvo con proveedores necesarios para prestar el servicio (por ejemplo, WhatsApp) o cuando la ley lo exija.</p>`;
+
+// ---- modales ----
+const abrir = (id) => { $(id).classList.add('on'); $(id).querySelector('.cerrar').focus(); suena('pop'); };
+for (const b of document.querySelectorAll('.js-pol')) b.onclick = (e) => { e.preventDefault(); abrir('#vPol'); };
+$('#bMafia').onclick = () => abrir('#vMafia');
+for (const v of document.querySelectorAll('.velo')) v.addEventListener('click', (e) => { if (e.target === v || e.target.closest('[data-cerrar]')) v.classList.remove('on'); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const v of document.querySelectorAll('.velo.on')) v.classList.remove('on'); });
+
+// ---- Null rompe la página ----
+$('#bNull').onclick = () => {
+  if (document.body.classList.contains('roto')) return;
+  document.body.classList.add('roto'); suena('crac');
+  document.querySelectorAll('main .win, main .rap').forEach((el, i) => { el.style.setProperty('--r', ((i * 37) % 7 - 3) * 0.8 + 'deg'); el.style.setProperty('--x', ((i * 53) % 9 - 4) * 3 + 'px'); });
+  $('#nullbox').classList.add('on'); $('#arreglar').focus();
+};
+$('#arreglar').onclick = () => { document.body.classList.remove('roto'); $('#nullbox').classList.remove('on'); suena('whoosh'); toast('Magnus: arreglado. Y le pusimos validación a la papelera.'); };
+
+// grano
+{ const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'); const d = x.createImageData(160, 160); let s = 7;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = s % 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  x.putImageData(d, 0, 0); $('#grano').style.backgroundImage = `url(${c.toDataURL()})`; }
+}
+</script>
+<script type="module" src="js/landing3d.js"></script>
+</body>
+</html>
